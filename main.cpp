@@ -104,17 +104,17 @@ struct Walk {
     }
 };
 #ifndef WALK_TEST
-class AltWalk final : public RC::CppUserModBase {
+class SlowWalk final : public RC::CppUserModBase {
     Walk walk;
 public:
-    AltWalk() {
-        ModName=STR("AltWalk");
+    SlowWalk() {
+        ModName=STR("SlowWalk");
         ModVersion=STR("1.0.0");
         ModDescription=STR("Hold Alt to walk at 40% movement input.");
     }
     void on_unreal_init() override {
         if (!walk.install(reinterpret_cast<Byte*>(GetModuleHandleW(nullptr))))
-            OutputDebugStringW(L"[AltWalk] Unsupported or modified movement code; disabled.\n");
+            OutputDebugStringW(L"[SlowWalk] Unsupported or modified movement code; disabled.\n");
     }
     void on_update() override {
         if (!walk.code) return;
@@ -122,11 +122,11 @@ public:
         GetWindowThreadProcessId(GetForegroundWindow(),&pid);
         walk.scale(pid==GetCurrentProcessId() && (GetAsyncKeyState(VK_MENU)&0x8000));
     }
-    ~AltWalk() override { walk.restore(); }
+    ~SlowWalk() override { walk.restore(); }
 };
 #endif
 }
 #ifndef WALK_TEST
-extern "C" __declspec(dllexport) RC::CppUserModBase* start_mod() { return new AltWalk; }
+extern "C" __declspec(dllexport) RC::CppUserModBase* start_mod() { return new SlowWalk; }
 extern "C" __declspec(dllexport) void uninstall_mod(RC::CppUserModBase* mod) { delete mod; }
 #endif

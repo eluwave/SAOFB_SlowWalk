@@ -1,6 +1,6 @@
-# Build and install AltWalk
+# Build and install SlowWalk
 
-Use the Win64 version of Fatal Bullet with UE4SS revision `17e30d5c`. AltWalk checks the game build and all four movement instructions before applying any changes. It does nothing if they don't match. No Cheat Engine installation is required.
+Use the Win64 version of Fatal Bullet with UE4SS revision `17e30d5c`. SlowWalk checks the game build and all four movement instructions before applying any changes. It does nothing if they don't match. No Cheat Engine installation is required.
 
 ## Build
 
@@ -12,11 +12,11 @@ From the repository root in PowerShell, adjust both paths and run:
 .\build.ps1 -Ue4ssSource 'C:\src\RE-UE4SS' -Ue4ssDll 'C:\game\SAOFB\Binaries\Win64\ue4ss\UE4SS.dll'
 ```
 
-The script downloads pinned header dependencies into `build` and creates `dist\AltWalk.zip`.
+The script downloads pinned header dependencies into `build` and creates `dist\SlowWalk.zip`.
 
 ## Install
 
-Close the game. Extract the ZIP into `SAOFB\Binaries\Win64\ue4ss\Mods`. Check that `AltWalk\enabled.txt` and `AltWalk\dlls\main.dll` are directly under that Mods folder. Remove the AltWalk folder to uninstall.
+Close the game. Extract the ZIP into `SAOFB\Binaries\Win64\ue4ss\Mods`. Check that `SlowWalk\enabled.txt` and `SlowWalk\dlls\main.dll` are directly under that Mods folder. Remove the SlowWalk folder to uninstall.
 
 Hold either Alt key while moving with the keyboard. Don't run the Cheat Engine walk script at the same time: it changes the same instructions.
 

@@ -1,4 +1,4 @@
-# SAOFB_AltWalk
+# SAOFB_SlowWalk
 
 UE4SS C++ mod for **SAO: Fatal Bullet** - hold Alt to walk at 40% movement input. Release Alt to move normally.
 
